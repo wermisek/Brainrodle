@@ -1,34 +1,34 @@
 # Brainrodle
 
-Zgadywanka słowna z Gen Z slangiem. Masz 6 prób na odgadnięcie słowa dnia.
+A Wordle-style game with Gen Z slang. Six tries to guess the word.
 
-## Tryby gry
+**[Play it](https://wermisek.github.io/Brainrodle/)** · Vanilla JavaScript, HTML and CSS. No framework, no backend, no build step.
 
-- **Dzienny** — jedno słowo dziennie, wspólne dla wszystkich graczy. Reset o północy czasu warszawskiego.
-- **Nieograniczony** — losowe słowa, grasz ile chcesz.
+## Modes
 
-## Jak grać
+- **Daily:** one word a day, the same for everyone. Resets at midnight Warsaw time.
+- **Unlimited:** random words, as many rounds as you like.
 
-1. Wpisz słowo (musi być na liście)
-2. Po każdym zgadywaniu kafelki pokazują:
-   - 🟩 zielony — litera jest na miejscu
-   - 🟨 żółty — litera jest w słowie, ale nie na tym miejscu
-   - ⬛ szary — litery nie ma w słowie
-3. Masz 6 prób. Powodzenia.
+Statistics are saved in the browser with `localStorage`.
 
-## Co w środku
+## How to play
 
-```
-index.html      # strona gry
-script.js       # logika
-styles.css      # wygląd (neon, glitch, ciemny motyw)
-unlimited.html  # tryb nieograniczony
-unlimited.js    # logika dla unlimited
-```
+Type a word from the list and press Enter. Each tile then shows:
 
-Zero zależności zewnętrznych. Żadnego frameworka, żadnego backendu, żadnego API.
-Wszystko w jednym folderze, otwierasz i działa.
+- 🟩 right letter, right place
+- 🟨 right letter, wrong place
+- ⬛ letter not in the word
 
-## Licencja
+## Run it locally
 
-Brak. Kod publiczny, rób z nim co chcesz.
+Open `index.html` in a browser.
+
+| File | Purpose |
+|---|---|
+| `index.html`, `script.js` | Daily mode |
+| `unlimited.html`, `unlimited.js` | Unlimited mode |
+| `styles.css` | Styles |
+
+## License
+
+[MIT](LICENSE)
