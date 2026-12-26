@@ -1,89 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brainrodle</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brainrodle</title>
+  <meta name="description" content="A word-guessing game with Gen Z slang. Six tries, a new word every day.">
+  <meta name="theme-color" content="#17121f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23d9a521'/><path d='M10 7h7a5 5 0 0 1 3 9 5 5 0 0 1-3 9h-7z' fill='%2317121f'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-    <div class="game-container">
-        <header>
-            <div class="mobile-header">
-                <button class="hamburger-menu">☰</button>
-                <h1>BRAINRODLE</h1>
-            </div>
-            <h1>BRAINRODLE</h1>
-            <div class="nav-menu">
-                <div class="subtitle">Guess the brainrot text!</div>
-                <div class="instructions">Press ENTER to confirm • BACKSPACE to delete</div>
-                <div class="nav-buttons">
-                    <button class="nav-button" onclick="window.location.href='unlimited.html'">🎮 Unlimited Mode</button>
-                    <button class="nav-button" id="viewWordsBtn">📖 View Words</button>
-                    <button class="stats-button">📊 Statistics</button>
-                </div>
-            </div>
-        </header>
-
-        <div id="game-board">
-            <!-- Rows will be added by JavaScript -->
-        </div>
-
-        <div id="keyboard-container">
-            <div class="keyboard-row">
-                <button data-key="Q">Q</button>
-                <button data-key="W">W</button>
-                <button data-key="E">E</button>
-                <button data-key="R">R</button>
-                <button data-key="T">T</button>
-                <button data-key="Y">Y</button>
-                <button data-key="U">U</button>
-                <button data-key="I">I</button>
-                <button data-key="O">O</button>
-                <button data-key="P">P</button>
-            </div>
-            <div class="keyboard-row">
-                <button data-key="A">A</button>
-                <button data-key="S">S</button>
-                <button data-key="D">D</button>
-                <button data-key="F">F</button>
-                <button data-key="G">G</button>
-                <button data-key="H">H</button>
-                <button data-key="J">J</button>
-                <button data-key="K">K</button>
-                <button data-key="L">L</button>
-            </div>
-            <div class="keyboard-row">
-                <button data-key="ENTER" class="wide-button" title="Press Enter to confirm your word">Enter ↵</button>
-                <button data-key="Z">Z</button>
-                <button data-key="X">X</button>
-                <button data-key="C">C</button>
-                <button data-key="V">V</button>
-                <button data-key="B">B</button>
-                <button data-key="N">N</button>
-                <button data-key="M">M</button>
-                <button data-key="DELETE" class="wide-button" title="Press Backspace to delete">⌫ Delete</button>
-            </div>
-        </div>
+  <header>
+    <h1>brainrodle</h1>
+    <nav aria-label="Game mode">
+      <a href="#daily">Daily</a>
+      <a href="#unlimited">Unlimited</a>
+    </nav>
+    <div class="tools">
+      <button type="button" id="open-words">Words</button>
+      <button type="button" id="open-stats">Stats</button>
     </div>
+  </header>
 
-    <div id="message-container"></div>
-    <div id="words-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-button">&times;</span>
-            <h2>Available Words</h2>
-            <div class="words-list"></div>
-        </div>
-    </div>
+  <main>
+    <div id="board" tabindex="-1" aria-label="Guesses"></div>
+    <p id="message" role="status"></p>
+    <p id="spoken" class="visually-hidden" role="status"></p>
 
-    <!-- Social Links Footer -->
-    <footer class="social-footer">
-        <a href="https://github.com/wermisek" target="_blank" class="social-link">
-            <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub">
-            @wermisek
-        </a>
-    </footer>
+    <div id="keyboard" aria-label="Keyboard"></div>
 
-    <script src="script.js"></script>
+    <section id="result" aria-label="Result" hidden>
+      <strong id="verdict"></strong>
+      <div>
+        <h2 id="answer"></h2>
+        <p id="meaning"></p>
+        <p id="countdown"></p>
+        <button type="button" id="again">New word</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="words" aria-labelledby="words-title">
+    <h2 id="words-title">Words</h2>
+    <p>Answers and guesses both come from this list. Words that fit the current board are highlighted.</p>
+    <dl id="word-list"></dl>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="stats" aria-labelledby="stats-title">
+    <h2 id="stats-title"></h2>
+    <dl id="totals"></dl>
+    <ol id="distribution" aria-label="Wins by number of tries"></ol>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <footer><a href="https://github.com/wermisek/Brainrodle">Source on GitHub</a></footer>
 </body>
-</html> 
+</html>
